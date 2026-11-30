@@ -1,0 +1,4 @@
+﻿# name | balance | apr | minPay
+Credit Card A | 3500.0 | 0.22 | 105.0
+Auto Loan | 8200.0 | 0.06 | 190.0
+Store Card | 1200.0 | 0.19 | 45.0
