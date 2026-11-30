@@ -9,6 +9,7 @@ MAX_MONTHS = 600
 
 
 class Strategy(Enum):
+    """Supported debt payoff strategies, with or without freed-minimum rollover."""
     SNOWBALL = "Snowball"
     AVALANCHE = "Avalanche"
     SNOWBALL_ROLLOVER = "SnowballRollover"
@@ -17,6 +18,7 @@ class Strategy(Enum):
 
 @dataclass
 class Debt:
+    """Single debt account with current balance, APR, and scheduled minimum payment."""
     name: str
     balance: float
     apr: float
@@ -24,6 +26,7 @@ class Debt:
 
 
 def load_debts(path: str | Path) -> list[Debt]:
+    """Load pipe-delimited debt records (name|balance|apr|minPay) from a file."""
     debts: list[Debt] = []
     with Path(path).open("r", encoding="utf-8-sig") as f:
         for line_num, raw in enumerate(f, start=1):
@@ -49,6 +52,7 @@ def load_debts(path: str | Path) -> list[Debt]:
 
 
 def simulate(strategy: Strategy, extra: float, base_debts: list[Debt]) -> tuple[int, float]:
+    """Simulate monthly payoff in place up to MAX_MONTHS and return (months, total_interest)."""
     # Clone per simulation so caller's input list is not mutated across runs
     debts = [Debt(d.name, d.balance, d.apr, d.min_pay) for d in base_debts]
     rollover = strategy in (Strategy.SNOWBALL_ROLLOVER, Strategy.AVALANCHE_ROLLOVER)
@@ -103,6 +107,7 @@ def _print_result(strategy: Strategy, months: int, total_interest: float) -> Non
 
 
 def compare_two(s1: Strategy, s2: Strategy, extra: float, path: str | Path) -> None:
+    """Simulate two strategies on base_debts and print their results and interest difference."""
     debts = load_debts(path)
     m1, i1 = simulate(s1, extra, debts)
     m2, i2 = simulate(s2, extra, debts)
@@ -112,6 +117,7 @@ def compare_two(s1: Strategy, s2: Strategy, extra: float, path: str | Path) -> N
 
 
 def run_comparison(extra: float, base_debts: list[Debt]) -> None:
+    """Run all four payoff strategies and print payoff metrics plus interest-savings comparisons."""
     sb_m, sb_i = simulate(Strategy.SNOWBALL, extra, base_debts)
     av_m, av_i = simulate(Strategy.AVALANCHE, extra, base_debts)
     sbr_m, sbr_i = simulate(Strategy.SNOWBALL_ROLLOVER, extra, base_debts)
