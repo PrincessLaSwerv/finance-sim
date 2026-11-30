@@ -1,0 +1,10 @@
+Credit Card A|3500.0|0.22|105.0
+Auto Loan|8200.0|0.06|190.0
+Store Card|1200.0|0.19|45.0
+Medical Bill|2400.0|0.0|75.0
+Personal Loan|6400.0|0.145|160.0
+Credit Card B|3500.0|0.249|95.0
+Dental Financing|1200.0|0.099|50.0
+Student Loan Sub|5500.0|0.045|110.0
+Student Loan Unsub|9800.0|0.068|185.0
+Hardware Store Card|850.0|0.279|35.0
