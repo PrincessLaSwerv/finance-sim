@@ -182,7 +182,24 @@ In addition, Python's docstring conventions and ecosystem tools (such as `pdoc`)
 
 ---
 
-## 5. Paradigm Nuances and Trade-Offs in Practice
+## 5. Implementation Experience
+
+Building the same debt payoff simulator in both languages provided a direct contrast in developer workflow, mental effort, and debugging experience.
+
+### Implementing the Standard ML Version
+
+Writing the Standard ML implementation was noticeably less intuitive and less familiar at the outset. Because functional decomposition avoids mutable loops and relies on standard library primitives that differ from mainstream imperative languages, I spent significant time exploring the SML Basis Library to understand available list, string, and input/output functions and to check whether built-in helpers could simplify common tasks. Reading and parsing plain-text `.txt` debt files was especially unfamiliar compared to imperative file handling, requiring careful attention to stream operations, line splitting, and string-to-number conversions at the boundary of the program.
+
+Debugging in Standard ML also presented distinct challenges because designing and tracing recursion requires a careful, disciplined process. Every recursive helper had to maintain exact invariants across its base case, recursive call, and reconstructed return tuple (`accrueMonth` returning `(updated :: rest, accInt + interest)`, for example). When an accumulator or list construction step was slightly off, tracing execution required thinking structurally about call frames rather than stepping through sequential variable mutations. At the same time, Standard ML's strict type checker was genuinely helpful during development: compiler errors pinpointed mismatched tuple types, missing record fields, and incomplete pattern matches immediately, allowing me to iterate systematically until the code compiled cleanly.
+
+### Implementing the Python Version
+
+By contrast, implementing the Python version felt substantially more comfortable and intuitive. Because imperative control flow aligns closely with how step-by-step financial processes are conceptualized, reading and following the program logic was straightforward from start to finish. Being able to trace execution directly through top-level sequential statements, `for` iterations over the debt list, and the governing `while` loop made it easy to verify each phase of a simulated month—interest accrual, minimum payments, rollover calculation, and extra payment distribution—at a glance.
+
+The primary trade-off in that comfort was remembering that readability and directness come with responsibility for managing state manually: ensuring floating-point comparisons consistently respected `EPS` thresholds and ensuring initial debt state was properly isolated across multiple strategy runs so in-place mutations did not carry over from one simulation to the next.
+
+---
+## 6. Paradigm Nuances and Trade-Offs in Practice
 
 Implementing the same problem in both languages also revealed important nuances where boundaries between paradigms are not absolute.
 
@@ -202,7 +219,7 @@ File reading and parsing illustrate another architectural boundary shared by bot
 
 ---
 
-## 6. Reflection on the Dual-Language Experience
+## 7. Reflection on the Dual-Language Experience
 
 Building the debt payoff simulator in both Standard ML and Python reinforced that neither paradigm is universally superior; each excels at different aspects of program structure and maintenance:
 
